@@ -434,7 +434,11 @@ constexpr std::uint32_t kCacheVersion = 66;           // 66: lane ruby-example-g
                                                       //    (Py `pkg.mod`, TS `./x`, Rust `crate::a::b`/`mod:x`) —
                                                       //    a target FORMAT change → old caches must be rejected.
                                                       // 4: Include gained a `bool isAngle` (quote/angle) field
-constexpr std::uint32_t kParserVer    = 480;          // bump on any grammar/.scm/extraction change
+constexpr std::uint32_t kParserVer    = 486;          // bump on any grammar/.scm/extraction change
+                                                      // 486 = 2026-12-31, lane SWIFT-EXT, audit S1 (PLACEHOLDER two pairs above main's 480; #1185 takes 482; the landing
+                                                      //   renumbers; rich 487): a member of a Swift `extension T { }` records Symbol::scope = the extended type's last
+                                                      //   written segment (ingest_names.h swiftExtensionMemberOwnerOf). No record format moves (scope was already cached);
+                                                      //   a 480 cache holds those members scope-less, and a warm run would serve them. kCacheVersion unchanged (66).
                                                       // 480 = 2026-12-29, #1122 (#1168, landed via train/community-1230 above #1166's 478 on main 597bca6ca; rich 481; the PR's
                                                       //   placeholder was 474): Kotlin class, object and named companion bases use @reference.base captures; function-type
                                                       //   return types no longer create false base relations. kCacheVersion unchanged (66).
